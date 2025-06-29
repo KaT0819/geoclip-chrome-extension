@@ -117,15 +117,15 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
             </button>
           </div>
           {suggestions.length > 0 && (
-            <div className="absolute inset-x-0 mt-1 bg-white">
-              <ul className="border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto z-10">
+            <div className="absolute inset-x-0 mt-1">
+              <ul className="bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto z-10">
                 {suggestions.map(item => (
                   <li
-                    key={item.place_id}
-                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
-                    onMouseDown={() => handleSuggestionClick(item.description)}
-                  >
-                    {item.description}
+                  key={item.place_id}
+                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
+                  onMouseDown={() => handleSuggestionClick(item.description)}
+                >
+                  {item.description}
                   </li>
                 ))}
               </ul>

@@ -26,6 +26,7 @@ function App() {
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
 
   /**
    * 検索イベントハンドラ
@@ -54,6 +55,7 @@ function App() {
       if (data.results.length > 0) {
         setSelectedLocation(data.results[0].geometry.location);
       }
+      setSearchTerm(place);
     } catch (error) {
       console.error(error);
       const msg = error instanceof Error ? error.message : String(error);
@@ -77,13 +79,13 @@ function App() {
       {/* 検索フォーム: オートコンプリート＋検索イベント */}
       <SearchForm
         onSearch={handleSearch}
-        onError={(msg: string) => {
+        onError={msg => {
           setToastMessage(msg);
           setShowToast(true);
         }}
       />
       <div className="mt-4">
-        <ResultList results={results} onCopy={handleCopy} />
+      <ResultList results={results} searchTerm={searchTerm} onCopy={handleCopy} />
       </div>
       <div className="mt-4">
         {/* 検索結果の座標に基づき地図表示 */}
