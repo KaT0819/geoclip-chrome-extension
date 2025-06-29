@@ -1,6 +1,3 @@
-/**
- * ToastNotification component: displays transient messages at bottom-right corner.
- */
 import React, { useEffect } from 'react';
 
 interface ToastNotificationProps {
@@ -9,10 +6,14 @@ interface ToastNotificationProps {
   onClose: () => void;
 }
 
-export default function ToastNotification({ message, show, onClose }: ToastNotificationProps) {
-  // Auto-close toast after 3 seconds when visible
+/**
+ * ToastNotification コンポーネント
+ * - 短時間表示のトースト通知
+ */
+export function ToastNotification({ message, show, onClose }: ToastNotificationProps) {
   useEffect(() => {
     if (show) {
+      // show=true になったら 3 秒後に onClose コールバックを実行
       const timer = setTimeout(() => {
         onClose();
       }, 3000);
@@ -20,10 +21,9 @@ export default function ToastNotification({ message, show, onClose }: ToastNotif
     }
   }, [show, onClose]);
 
-  // Do not render anything if not showing
+  // 非表示時は何もレンダリングしない
   if (!show) return null;
 
-  // Render toast message container
   return (
     <div className="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded shadow-lg z-50 animate-fade-in-up">
       {message}
