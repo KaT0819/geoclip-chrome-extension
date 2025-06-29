@@ -1,5 +1,15 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
+// fix Leaflet's default icon URLs so markers load correctly in CRA/webpack
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
 
 /**
  * MapView コンポーネント
