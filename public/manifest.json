@@ -4,16 +4,21 @@
     "version": "1.0",
     "description": "A Chrome extension for geocoding and map viewing.",
     "action": {
-        "default_popup": "index.html",
         "default_icon": {
             "16": "logo192.png",
             "48": "logo192.png",
             "128": "logo192.png"
         }
     },
+    "background": {
+        "service_worker": "background.js"
+    },
     "permissions": [
         "activeTab",
-        "scripting"
+        "scripting",
+        "windows",
+        "storage",
+        "system.display"
     ],
     "host_permissions": [
         "https://maps.googleapis.com/*"
