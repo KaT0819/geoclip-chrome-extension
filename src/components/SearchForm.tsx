@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface SearchFormProps {
   onSearch: (place: string) => void;
@@ -21,6 +21,7 @@ interface AutocompletePrediction {
 export default function SearchForm({ onSearch, onError }: SearchFormProps) {
   const [place, setPlace] = useState('');
   const [suggestions, setSuggestions] = useState<AutocompletePrediction[]>([]);
+  const skipFetchRef = useRef(false);
 
   /**
    * フォーム送信ハンドラ
@@ -42,6 +43,11 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
       setSuggestions([]);
       return;
     }
+    if (skipFetchRef.current) {
+      skipFetchRef.current = false;
+      setSuggestions([]);
+      return;
+    }
     const timer = setTimeout(async () => {
       try {
         const apiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
@@ -50,9 +56,14 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
           onError?.('API key is not set. Please check your .env file.');
           return;
         }
+        const base =
+          process.env.NODE_ENV === 'development'
+            ? ''
+            : 'https://maps.googleapis.com';
         const url =
-          `https://maps.googleapis.com/maps/api/place/autocomplete/json?` +
-          `input=${encodeURIComponent(place)}&key=${apiKey}&language=ja`;
+          `${base}/maps/api/place/autocomplete/json?input=${encodeURIComponent(
+            place,
+          )}&key=${apiKey}&language=ja`;
         const res = await fetch(url);
         if (!res.ok) {
           throw new Error(`Autocomplete API request failed: ${res.status}`);
@@ -75,44 +86,52 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
    * place を候補で置換し onSearch を実行
    */
   const handleSuggestionClick = (description: string) => {
+    skipFetchRef.current = true;
     setPlace(description);
     setSuggestions([]);
     onSearch(description);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-center">
-      <div className="flex items-center w-full gap-2">
-        <label htmlFor="place-input" className="text-sm text-gray-700 whitespace-nowrap mr-2">
+    <form onSubmit={handleSubmit} className="space-y-2">
+      <div className="flex items-center space-x-2">
+        <label htmlFor="place-input" className="text-sm text-gray-700">
           地名
         </label>
-        <div className="relative flex-grow">
-          <input
-            id="place-input"
-            type="text"
-            value={place}
-            onChange={e => setPlace(e.target.value)}
-            placeholder="地名を入力"
-            autoComplete="off"
-            className="w-full h-8 px-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-800"
-          />
+        <div className="relative flex-1">
+          <div className="flex">
+            <input
+              id="place-input"
+              type="text"
+              value={place}
+              onChange={e => setPlace(e.target.value)}
+              placeholder="地名を入力"
+              autoComplete="off"
+              className="flex-1 h-8 px-3 border border-gray-300 rounded-l-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            <button
+              type="submit"
+              className="h-8 px-4 bg-blue-500 hover:bg-blue-600 text-white rounded-r-md focus:outline-none"
+            >
+              検索
+            </button>
+          </div>
           {suggestions.length > 0 && (
-            <ul className="absolute z-20 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto divide-y divide-gray-200 p-0 list-none">
-              {suggestions.map(item => (
-                <li
-                  key={item.place_id}
-                  className="bg-white px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
-                  onMouseDown={() => handleSuggestionClick(item.description)}
-                >
-                  {item.description}
-                </li>
-              ))}
-            </ul>
+            <div className="absolute inset-x-0 mt-1 bg-white">
+              <ul className="border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto z-10">
+                {suggestions.map(item => (
+                  <li
+                    key={item.place_id}
+                    className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
+                    onMouseDown={() => handleSuggestionClick(item.description)}
+                  >
+                    {item.description}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
-        <button type="submit" className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow whitespace-nowrap">
-          検索
-        </button>
       </div>
     </form>
   );

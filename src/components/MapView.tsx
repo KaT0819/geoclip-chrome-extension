@@ -30,5 +30,5 @@ export function MapView({ lat, lng }: { lat: number; lng: number }) {
     L.marker([lat, lng]).addTo(mapInstance.current);
   }, [lat, lng]);
 
-  return <div ref={mapRef} style={{ height: '400px', width: '100%' }} />;
+  return <div ref={mapRef} className="w-full h-80" />;
 }

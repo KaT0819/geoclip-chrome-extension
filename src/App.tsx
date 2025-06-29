@@ -72,7 +72,7 @@ function App() {
   }, []);
 
   return (
-    <div className="max-w-2xl mx-auto p-4">
+    <div className="w-[460px] h-[600px] p-4 bg-white space-y-4 overflow-auto">
       <h1 className="text-2xl font-bold mb-4">Geoclip</h1>
       {/* 検索フォーム: オートコンプリート＋検索イベント */}
       <SearchForm

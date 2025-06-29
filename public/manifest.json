@@ -8,7 +8,8 @@
             "16": "logo192.png",
             "48": "logo192.png",
             "128": "logo192.png"
-        }
+        },
+        "default_popup": "index.html"
     },
     "background": {
         "service_worker": "background.js"
@@ -24,6 +25,6 @@
         "https://maps.googleapis.com/*"
     ],
     "content_security_policy": {
-      "extension_pages": "script-src 'self'; object-src 'self'"
+      "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'"
     }
 }
