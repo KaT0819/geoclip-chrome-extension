@@ -81,8 +81,8 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-center space-x-2">
-      <div className="flex items-center w-full space-x-2">
+    <form onSubmit={handleSubmit} className="flex items-center">
+      <div className="flex items-center w-full gap-2">
         <label htmlFor="place-input" className="text-sm text-gray-700 whitespace-nowrap mr-2">
           地名
         </label>
@@ -94,14 +94,14 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
             onChange={e => setPlace(e.target.value)}
             placeholder="地名を入力"
             autoComplete="off"
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-800"
+            className="w-full h-8 px-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-800"
           />
           {suggestions.length > 0 && (
-            <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto divide-y divide-gray-200 p-0 list-none">
+            <ul className="absolute z-20 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto divide-y divide-gray-200 p-0 list-none">
               {suggestions.map(item => (
                 <li
                   key={item.place_id}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
+                  className="bg-white px-4 py-2 hover:bg-gray-100 cursor-pointer text-gray-700 text-sm"
                   onMouseDown={() => handleSuggestionClick(item.description)}
                 >
                   {item.description}
