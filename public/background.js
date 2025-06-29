@@ -26,30 +26,36 @@ function createGeoclipWindow() {
 
         // Find the display where the current window is located
         for (const display of displayInfo) {
-          if (currentWindow.left >= display.bounds.left &&
-              currentWindow.left < display.bounds.left + display.bounds.width &&
-              currentWindow.top >= display.bounds.top &&
-              currentWindow.top < display.bounds.top + display.bounds.height) {
+          if (
+            currentWindow.left >= display.bounds.left &&
+            currentWindow.left < display.bounds.left + display.bounds.width &&
+            currentWindow.top >= display.bounds.top &&
+            currentWindow.top < display.bounds.top + display.bounds.height
+          ) {
             targetDisplay = display;
             break;
           }
         }
 
-        const left = targetDisplay.bounds.left + targetDisplay.bounds.width - width;
+        const left =
+          targetDisplay.bounds.left + targetDisplay.bounds.width - width;
         const top = targetDisplay.bounds.top; // Top of the target display
 
-        chrome.windows.create({
-          url: chrome.runtime.getURL("index.html"),
-          type: "popup",
-          width: width,
-          height: height,
-          left: left,
-          top: top,
-        }, (newWindow) => {
-          if (newWindow) {
-            geoclipWindowId = newWindow.id;
-          }
-        });
+        chrome.windows.create(
+          {
+            url: chrome.runtime.getURL('index.html'),
+            type: 'popup',
+            width: width,
+            height: height,
+            left: left,
+            top: top,
+          },
+          (newWindow) => {
+            if (newWindow) {
+              geoclipWindowId = newWindow.id;
+            }
+          },
+        );
       });
     });
   });

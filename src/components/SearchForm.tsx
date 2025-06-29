@@ -97,7 +97,7 @@ export default function SearchForm({ onSearch, onError }: SearchFormProps) {
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-800"
           />
           {suggestions.length > 0 && (
-            <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto divide-y divide-gray-200">
+            <ul className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto divide-y divide-gray-200 p-0 list-none">
               {suggestions.map(item => (
                 <li
                   key={item.place_id}
